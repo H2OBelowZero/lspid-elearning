@@ -8,6 +8,7 @@ plugins {
 def keystoreProperties = new Properties()
 def keystorePropertiesFile = rootProject.file('keystore.properties')
 def hasKeystore = keystorePropertiesFile.exists()
+def schoolSiteUrl = 'https://dr-mary-mahlasela-special-school.netlify.app/'
 if (hasKeystore) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 }
@@ -17,11 +18,12 @@ android {
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.lspid.elearning"
+        applicationId "za.org.drmahlasela.learning"
         // 21 covers the low-end devices this app targets; a plain WebView shell has no
         // native code, so there's nothing pulling the floor higher.
         minSdk 21
         targetSdk 34
+        buildConfigField 'String', 'PUBLIC_SITE_URL', '"' + schoolSiteUrl + '"'
         versionCode 1
         versionName "1.0"
     }
@@ -35,12 +37,12 @@ android {
             applicationIdSuffix '.full'
             versionNameSuffix '-full'
             buildConfigField 'boolean', 'OFFLINE_BUNDLE', 'true'
-            resValue 'string', 'app_name', 'mySDLR'
+            resValue 'string', 'app_name', 'Dr Mary Mahlasela Special School (Offline)'
         }
         lite {
             dimension 'content'
             buildConfigField 'boolean', 'OFFLINE_BUNDLE', 'false'
-            resValue 'string', 'app_name', 'E-Learning for LSPID'
+            resValue 'string', 'app_name', 'Dr Mary Mahlasela Special School'
         }
     }
 
@@ -83,7 +85,7 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            buildConfigField "String", "APP_BASE_URL", "\"https://lspid-elearning.netlify.app/\""
+            buildConfigField 'String', 'APP_BASE_URL', '"' + schoolSiteUrl + '"'
             // Only signed on machines with keystore.properties (see .gitignore) — an unsigned
             // release build still works via `assembleRelease` for local inspection.
             if (hasKeystore) {
@@ -115,7 +117,7 @@ def siteSync = tasks.register('syncSiteAssets', Sync) {
         exclude 'android/**', 'installer/**', 'downloads/**', '.git/**', '.agents/**', '.claude/**',
                 '.serena/**', 'graphify-out/**', 'node_modules/**', '.netlify/**',
                 '.devserver.js', 'skills-lock.json', '.netlifyignore', '.gitignore', '_headers',
-                'README.md', 'PROJECT.md', 'tools/**', 'web icons/**', '**/.DS_Store'
+                'README.md', 'PROJECT.md', 'netlify.toml', 'tools/**', 'web icons/**', '**/.DS_Store'
     }
     into layout.buildDirectory.dir('siteAssets/site')
 }

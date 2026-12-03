@@ -7,7 +7,8 @@
   <meta name="theme-color" content="#1398d6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c1620" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
-  <title>mySDLR · E-Learning for LSPID</title>
+  <title>Dr Mary Mahlasela Special School · Digital Learning Resources</title>
+  <meta name="description" content="Browse lesson plans, workbooks and accessible digital learning resources for Dr Mary Mahlasela Special School.">
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/css.css">
@@ -20,7 +21,7 @@
   <header class="site-header" id="top">
     <div class="site-header__inner">
       <a class="site-logo" href="index.html">
-        <img class="site-logo__img" src="img/logo.png" width="440" height="124" alt="mySDLR - my Supplementary Digital Learning Resources">
+        <span class="site-logo__text">Dr Mary Mahlasela<br>Special School</span>
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="index.html" class="is-active" aria-current="page">Home</a>
@@ -38,19 +39,13 @@
   </header>
 
   <main id="main-content" class="ag-format-container">
-    <section class="hero" data-fx>
-      <canvas class="hero__shader" aria-hidden="true"></canvas>
-      <canvas class="hero__particles" aria-hidden="true"></canvas>
+    <section class="hero school-hero" aria-labelledby="school-title">
       <div class="hero__copy">
-        <h1>Accessible Learning for <span class="hero__every">Every<svg class="hero__underline" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 9 C 50 2, 120 2, 196 7"/></svg></span> Child</h1>
-        <p>mySDLR gives teachers and learners supplementary digital learning resources for LSPID learners with special-care / severe-to-profound intellectual disability, based on the South African CAPS / SID curriculum.</p>
+        <h1 id="school-title">Dr Mary Mahlasela Special School</h1>
+        <p>Find lesson plans, workbooks and classroom activities to support learning at school and at home.</p>
         <a class="btn" href="#resources">Explore Resources</a>
       </div>
-      <div class="hero__art" aria-hidden="true">
-        <img class="hero__splash" src="img/ui/splash.png" alt="" width="283" height="108">
-        <img class="hero__star" src="img/ui/star-smile.png" alt="" width="154" height="137">
-        <img class="hero__kids" src="img/ui/kids.png" alt="" width="581" height="380">
-      </div>
+      <img class="school-hero__photo" src="img/school/coding-lesson.jpeg" width="1600" height="900" fetchpriority="high" alt="Learners use tablets while a teacher demonstrates block coding on a classroom screen.">
     </section>
 
     <h2 class="section-title" id="resources">Find a resource</h2>
@@ -101,7 +96,7 @@
       </a>
       <a class="quick-card" href="about.html#help">
         <span class="ico ico--free"><img src="img/ui/chat.png" alt="" width="81" height="73"></span>
-        <span>Help &amp; Support<small>How to use mySDLR</small></span>
+        <span>Help &amp; Support<small>How to use the learning library</small></span>
       </a>
       <button class="quick-card" type="button" data-a11y-open aria-controls="a11y-panel">
         <span class="ico"><img src="img/ui/a11y.png" alt="" width="121" height="101"></span>
@@ -223,7 +218,7 @@
 
   <footer class="site-footer">
     <div class="site-footer__inner">
-      <p class="site-footer__brand"><strong>mySDLR</strong><span class="site-footer__sep" aria-hidden="true">|</span>Supporting inclusive education in South Africa<span class="site-footer__flag" role="img" aria-label="South African flag"></span></p>
+      <p class="site-footer__brand"><strong>Dr Mary Mahlasela Special School</strong><span class="site-footer__sep" aria-hidden="true">|</span>Supporting inclusive education in South Africa<span class="site-footer__flag" role="img" aria-label="South African flag"></span></p>
       <p class="site-footer__links"><a href="index.html">Home</a><a href="browse.html">Browse</a><a href="about.html">About</a><a class="site-footer__top" href="#top">Back to top</a></p>
     </div>
   </footer>

@@ -79,7 +79,7 @@ function header(P, active) {
   return `<header class="site-header" id="top">
     <div class="site-header__inner">
       <a class="site-logo" href="${P}index.html">
-        <img class="site-logo__img" src="${P}img/logo.png" width="440" height="124" alt="mySDLR - my Supplementary Digital Learning Resources">
+        <span class="site-logo__text">Dr Mary Mahlasela<br>Special School</span>
       </a>
       <nav class="site-nav" aria-label="Main">
         ${link('index.html', 'Home', 'home')}
@@ -99,7 +99,7 @@ function header(P, active) {
 function footer(P) {
   return `<footer class="site-footer">
     <div class="site-footer__inner">
-      <p class="site-footer__brand"><strong>mySDLR</strong><span class="site-footer__sep" aria-hidden="true">|</span>Supporting inclusive education in South Africa<span class="site-footer__flag" role="img" aria-label="South African flag"></span></p>
+      <p class="site-footer__brand"><strong>Dr Mary Mahlasela Special School</strong><span class="site-footer__sep" aria-hidden="true">|</span>Supporting inclusive education in South Africa<span class="site-footer__flag" role="img" aria-label="South African flag"></span></p>
       <p class="site-footer__links"><a href="${P}index.html">Home</a><a href="${P}browse.html">Browse</a><a href="${P}about.html">About</a><a class="site-footer__top" href="#top">Back to top</a></p>
     </div>
   </footer>

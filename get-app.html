@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#1398d6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c1620" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
-  <title>Get the App · E-Learning for LSPID</title>
+  <title>Get the App · Dr Mary Mahlasela Special School</title>
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/css.css">
@@ -20,7 +20,7 @@
   <header class="site-header" id="top">
     <div class="site-header__inner">
       <a class="site-logo" href="index.html">
-        <img class="site-logo__img" src="img/logo.png" width="440" height="124" alt="mySDLR - my Supplementary Digital Learning Resources">
+        <span class="site-logo__text">Dr Mary Mahlasela<br>Special School</span>
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="index.html">Home</a>
@@ -42,7 +42,7 @@
       <canvas class="hero__particles" aria-hidden="true"></canvas>
       <div style="position:relative;z-index:1">
         <h1>Get the App</h1>
-        <p id="get-app-subtitle">Access mySDLR anywhere, anytime — online or offline.</p>
+        <p id="get-app-subtitle">Take the school’s learning library with you on Android.</p>
       </div>
       <div class="app-hero__art" aria-hidden="true">
         <img src="img/ui/cloud.png" alt="" width="127" height="107">
@@ -56,14 +56,14 @@
       <article class="app-card">
         <img src="img/ui/tablet.png" alt="" width="269" height="134">
         <h2>Android App (Lite)</h2>
-        <p>Small download that loads the live website. Needs an internet connection.</p>
-        <a class="btn btn--green btn--down" href="downloads/lspid-elearning.apk" download>Download</a>
+        <p>Small download. Loads the live website and needs an internet connection.</p>
+        <a class="btn btn--green btn--down" href="https://github.com/H2OBelowZero/lspid-elearning/releases/download/dr-mary-mahlasela-v1.0/dr-mary-mahlasela-lite.apk">Download</a>
       </article>
       <article class="app-card app-card--full">
         <img src="img/ui/tablet-buddy.png" alt="" width="216" height="176">
         <h2>Android App (Full)</h2>
-        <p>Comes with the whole site inside, so it works fully offline.</p>
-        <a class="btn btn--orange btn--down" id="full-apk" href="downloads/mysdlr-full.apk" download aria-disabled="true">Coming soon</a>
+        <p>Includes the full resource library for offline use after installation. Use Wi-Fi for the large download.</p>
+        <a class="btn btn--orange btn--down" href="https://github.com/H2OBelowZero/lspid-elearning/releases/download/dr-mary-mahlasela-v1.0/dr-mary-mahlasela-full.apk">Download</a>
       </article>
     </div>
 
@@ -87,7 +87,7 @@
 
   <footer class="site-footer">
     <div class="site-footer__inner">
-      <p class="site-footer__brand"><strong>mySDLR</strong><span class="site-footer__sep" aria-hidden="true">|</span>Supporting inclusive education in South Africa<span class="site-footer__flag" role="img" aria-label="South African flag"></span></p>
+      <p class="site-footer__brand"><strong>Dr Mary Mahlasela Special School</strong><span class="site-footer__sep" aria-hidden="true">|</span>Supporting inclusive education in South Africa<span class="site-footer__flag" role="img" aria-label="South African flag"></span></p>
       <p class="site-footer__links"><a href="index.html">Home</a><a href="browse.html">Browse</a><a href="about.html">About</a><a class="site-footer__top" href="#top">Back to top</a></p>
     </div>
   </footer>
@@ -104,21 +104,11 @@
       var isAndroid = /Android/i.test(ua);
       var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       var target = isAndroid ? 'android' : (isIOS ? 'ios' : 'desktop');
-      var pageUrl = location.href;
-      var shareText = "Check out E-Learning for LSPID 📚 — free lessons, workbooks and activities. Get the app here:";
+      var pageUrl = /^https?:$/.test(location.protocol) && location.hostname !== 'appassets.androidplatform.net'
+        ? location.href : 'https://dr-mary-mahlasela-special-school.netlify.app/get-app.html';
+      var shareText = "Check out Dr Mary Mahlasela Special School 📚 — free lessons, workbooks and activities. Get the app here:";
 
       document.getElementById('target-' + target).hidden = false;
-
-      // The full offline APK is large and published separately. Its button
-      // switches on by itself once downloads/mysdlr-full.apk is uploaded.
-      var full = document.getElementById('full-apk');
-      if (window.fetch && location.protocol.indexOf('http') === 0) {
-        fetch(full.getAttribute('href'), { method: 'HEAD' }).then(function (r) {
-          if (!r.ok) return;
-          full.removeAttribute('aria-disabled');
-          full.textContent = 'Download';
-        }).catch(function () {});
-      }
 
       if (target === 'desktop') {
         var qrImg = document.getElementById('get-app-qr');
@@ -155,8 +145,8 @@
         nativeShare.hidden = false;
         nativeShare.addEventListener('click', function (e) {
           e.preventDefault();
-          if (app && app.share) { app.share('E-Learning for LSPID', pageUrl); return; }
-          navigator.share({ title: 'E-Learning for LSPID', text: shareText, url: pageUrl }).catch(function () {});
+          if (app && app.share) { app.share('Dr Mary Mahlasela Special School', pageUrl); return; }
+          navigator.share({ title: 'Dr Mary Mahlasela Special School', text: shareText, url: pageUrl }).catch(function () {});
         });
       }
 

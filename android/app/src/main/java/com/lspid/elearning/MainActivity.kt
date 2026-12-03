@@ -50,8 +50,6 @@ class MainActivity : AppCompatActivity() {
         // WebView stays blank on a PDF iframe, so the viewer pages get a button that
         // navigates to the file instead, which openAsset() then intercepts.
         const val PDF_FIX_JS = """(function(){var f=document.querySelector('iframe.doc-view__frame');if(!f||!/\.(pdf|docx?|pptx?)([?#]|$)/i.test(f.src))return;var a=document.createElement('a');a.className='btn-home';a.href=f.src;a.textContent='Open document';var p=document.createElement('p');p.style.cssText='text-align:center;padding:40px 16px';p.appendChild(a);f.replaceWith(p);})();"""
-        // Where a page from the offline bundle can be opened by someone without the app.
-        const val PUBLIC_SITE = "https://lspid-elearning.netlify.app/"
         const val PREFS = "site"
         const val KEY_DARK = "dark"
         val DARK_BG: Int = Color.parseColor("#0C1620") // the site's dark page colour
@@ -192,7 +190,7 @@ class MainActivity : AppCompatActivity() {
         fun share(title: String, url: String) = runOnUiThread {
             // Offline pages live on a virtual origin no one else can open: share the same page
             // on the public website instead.
-            val link = if (url.startsWith(ASSET_ORIGIN)) PUBLIC_SITE + url.removePrefix(ASSET_ORIGIN) else url
+            val link = if (url.startsWith(ASSET_ORIGIN)) BuildConfig.PUBLIC_SITE_URL + url.removePrefix(ASSET_ORIGIN) else url
             val send = Intent(Intent.ACTION_SEND)
                 .setType("text/plain")
                 .putExtra(Intent.EXTRA_SUBJECT, title)
