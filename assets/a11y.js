@@ -202,7 +202,7 @@
 
   /* Asset paths are relative to this script, so they work at any depth */
   var scriptSrc = (document.currentScript && document.currentScript.src) || '';
-  function asset(name) { return scriptSrc ? new URL('../img/ui/' + name, scriptSrc).href : ''; }
+  function asset(name) { return scriptSrc ? new URL('../img/school/icons/' + name, scriptSrc).href : ''; }
 
   function buildToolbar() {
     /* Pages carry their own header button(s); the floating button is only
@@ -226,7 +226,7 @@
     if (fab) panel.className = 'is-fab';
     panel.innerHTML =
       '<div class="a11y-head">' +
-        '<h2 id="a11y-title"><span class="ico"><img src="' + asset('a11y.png') + '" alt=""></span>Accessibility Toolkit</h2>' +
+        '<h2 id="a11y-title"><span class="ico"><img src="' + asset('settings.svg') + '" alt=""></span>Accessibility Toolkit</h2>' +
         '<p>Adjust the site to your needs for a better learning experience.</p>' +
         '<button type="button" class="a11y-close" id="a11y-close" aria-label="Close accessibility tools">&times;</button>' +
       '</div><div class="a11y-body">' +
@@ -252,7 +252,7 @@
         '<button type="button" id="a11y-line-plus" aria-label="More line spacing">+</button></span>' +
       '</div>' +
       '<hr class="a11y-hr">' +
-      '<button type="button" class="a11y-reset" id="a11y-reset-all"><span class="ico"><img src="' + asset('settings.png') + '" alt=""></span>Reset Settings</button>' +
+      '<button type="button" class="a11y-reset" id="a11y-reset-all"><span class="ico"><img src="' + asset('settings.svg') + '" alt=""></span>Reset Settings</button>' +
       '</div>';
 
     document.body.appendChild(panel);

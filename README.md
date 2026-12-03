@@ -1,6 +1,6 @@
 # Dr Mary Mahlasela Special School
 
-School edition of the mySDLR resource library.
+Digital learning resource library for Dr Mary Mahlasela Special School.
 
 - Preview with node .devserver.js.
 - Run assembleLiteRelease and assembleFullRelease from the Android Gradle project with release signing configured.

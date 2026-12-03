@@ -448,7 +448,7 @@
     if (!still) makeLoop(draw, 30);
   }
 
-  var CONFETTI = ['#ffffff', '#ffd84a', '#7ac142', '#2aa9e0', '#e8365d', '#fdb813'];
+  var CONFETTI = ['#ffffff', '#dce9ff', '#a8c7ff', '#669af0', '#3472d0', '#1949a5'];
 
   function startParticles(canvas, hero) {
     var ctx = canvas.getContext('2d');

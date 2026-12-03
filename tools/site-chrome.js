@@ -1,4 +1,4 @@
-// Moves generated pages onto the shared mySDLR chrome (header nav + search,
+// Moves generated pages onto the school website chrome (header nav + search,
 // breadcrumb in <main>, wave footer, phone tab bar), adds resource counts and
 // icon art to tiles and file details to viewers, and rebuilds
 // assets/search-index.js. Pages already converted are left alone, so after
@@ -52,23 +52,23 @@ fs.writeFileSync(path.join(ROOT, 'assets/search-index.js'),
 
 /* ---------- tile icon mapping ---------- */
 const ICONS = [
-  [/annual teaching|\batp\b|^term\b|tearm|weekly planner|daily routine/i, 'ico-atp'],
-  [/lesson plan|lesson activit|^l p\b/i, 'ico-lesson'],
-  [/work ?book|big book|study note|memo|guide/i, 'ico-workbook'],
-  [/assess|rubric|checklist|recording|record of/i, 'ico-assessment'],
-  [/power ?point|presentation|slide|digital lesson/i, 'ico-slides'],
-  [/polic|caps|overview|programme/i, 'ico-policy'],
-  [/life skill/i, 'ico-lifeskills'],
-  [/creativ|\bart\b|craft/i, 'ico-creative'],
-  [/physical|sport/i, 'ico-physical'],
-  [/social|well-?being|personal/i, 'ico-social'],
-  [/health|beauty|hair|nail/i, 'ico-health'],
+  [/annual teaching|\batp\b|^term\b|tearm|weekly planner|daily routine/i, 'calendar'],
+  [/lesson plan|lesson activit|^l p\b/i, 'document'],
+  [/work ?book|big book|study note|memo|guide/i, 'book'],
+  [/assess|rubric|checklist|recording|record of/i, 'list'],
+  [/power ?point|presentation|slide|digital lesson/i, 'slides'],
+  [/polic|caps|overview|programme/i, 'document'],
+  [/life skill/i, 'people'],
+  [/creativ|\bart\b|craft/i, 'pencil'],
+  [/physical|sport/i, 'activity'],
+  [/social|well-?being|personal/i, 'people'],
+  [/health|beauty|hair|nail/i, 'activity'],
   [/english|language|reading|\bfal\b|\bhl\b/i, 'book'],
-  [/math|science|number|data handling|measurement|space|pattern|algebra/i, 'ico-cognitive'],
-  [/^grade\b/i, 'ico-lesson'],
-  [/^year\b|^yrs?\b/i, 'star'],
-  [/fundament/i, 'ico-cognitive'],
-  [/skills|maintenance|weld|wood|plumb|brick|motor|mechanic|electric|hospitality|food|wholesale|office|agricult/i, 'trophy'],
+  [/math|science|number|data handling|measurement|space|pattern|algebra/i, 'book'],
+  [/^grade\b/i, 'document'],
+  [/^year\b|^yrs?\b/i, 'book'],
+  [/fundament/i, 'book'],
+  [/skills|maintenance|weld|wood|plumb|brick|motor|mechanic|electric|hospitality|food|wholesale|office|agricult/i, 'list'],
 ];
 const iconFor = title => { for (const [re, ico] of ICONS) if (re.test(title)) return ico; return null; };
 
@@ -89,25 +89,25 @@ function header(P, active) {
       </nav>
       <form class="site-search" action="${P}search.html" role="search">
         <input type="search" name="q" placeholder="Search resources..." aria-label="Search resources" autocomplete="off">
-        <button type="submit" class="ico" aria-label="Search"><img src="${P}img/ui/search.png" alt="" width="113" height="103"></button>
+        <button type="submit" class="ico" aria-label="Search"><img src="${P}img/school/icons/search.svg" alt="" width="24" height="24"></button>
       </form>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode"><span class="theme-toggle__sun" aria-hidden="true"><img src="${P}img/ui/sun.png" alt="" width="165" height="144"></span><span class="theme-toggle__moon" aria-hidden="true"></span></button>
-      <button class="site-a11y ico" type="button" data-a11y-open aria-label="Open reading and accessibility tools" aria-expanded="false" aria-controls="a11y-panel"><img src="${P}img/ui/a11y.png" alt="" width="121" height="101"></button>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode"><span class="theme-toggle__sun" aria-hidden="true"><img src="${P}img/school/icons/sun.svg" alt="" width="24" height="24"></span><span class="theme-toggle__moon" aria-hidden="true"></span></button>
+      <button class="site-a11y ico" type="button" data-a11y-open aria-label="Open reading and accessibility tools" aria-expanded="false" aria-controls="a11y-panel"><img src="${P}img/school/icons/settings.svg" alt="" width="24" height="24"></button>
     </div>
   </header>`;
 }
 function footer(P) {
   return `<footer class="site-footer">
     <div class="site-footer__inner">
-      <p class="site-footer__brand"><strong>Dr Mary Mahlasela Special School</strong><span class="site-footer__sep" aria-hidden="true">|</span>Supporting inclusive education in South Africa<span class="site-footer__flag" role="img" aria-label="South African flag"></span></p>
+      <p class="site-footer__brand"><strong>Dr Mary Mahlasela Special School</strong></p>
       <p class="site-footer__links"><a href="${P}index.html">Home</a><a href="${P}browse.html">Browse</a><a href="${P}about.html">About</a><a class="site-footer__top" href="#top">Back to top</a></p>
     </div>
   </footer>
   <nav class="tabbar" aria-label="Quick navigation">
-    <a href="${P}index.html"><span class="ico"><img src="${P}img/ui/home.png" alt="" width="105" height="106"></span>Home</a>
-    <a href="${P}browse.html"><span class="ico"><img src="${P}img/ui/book.png" alt="" width="120" height="99"></span>Browse</a>
-    <a href="${P}get-app.html" data-get-app><span class="ico"><img src="${P}img/ui/down.png" alt="" width="114" height="96"></span>App</a>
-    <a href="${P}about.html"><span class="ico ico--free"><img src="${P}img/ui/chat.png" alt="" width="81" height="73"></span>More</a>
+    <a href="${P}index.html"><span class="ico"><img src="${P}img/school/icons/home.svg" alt="" width="24" height="24"></span>Home</a>
+    <a href="${P}browse.html"><span class="ico"><img src="${P}img/school/icons/book.svg" alt="" width="24" height="24"></span>Browse</a>
+    <a href="${P}get-app.html" data-get-app><span class="ico"><img src="${P}img/school/icons/down.svg" alt="" width="24" height="24"></span>App</a>
+    <a href="${P}about.html"><span class="ico ico--free"><img src="${P}img/school/icons/chat.svg" alt="" width="24" height="24"></span>More</a>
   </nav>`;
 }
 /* ---------- pass 2: rewrite pages ---------- */
@@ -139,7 +139,7 @@ for (const f of files) {
       } else if (!/--soon/.test(inner)) {
         const ico = iconFor(title);
         if (ico) inner = inner.replace(/<span class="ag-courses-item_icon" aria-hidden="true">[^<]*<\/span>/,
-          `<span class="ag-courses-item_icon ag-courses-item_icon--art ico" aria-hidden="true"><img src="${P}img/ui/${ico}.png" alt="" width="128" height="128" loading="lazy"></span>`);
+          `<span class="ag-courses-item_icon ag-courses-item_icon--art ico" aria-hidden="true"><img src="${P}img/school/icons/${ico}.svg" alt="" width="24" height="24" loading="lazy"></span>`);
         const n = countByDir.get(path.resolve(path.dirname(f), decodeURIComponent(path.dirname(href))));
         if (n) inner = inner.replace(/(ag-courses-item_title">[^<]*<\/div>)/, `$1\n          <span class="ag-courses-item_meta">${n} resource${n === 1 ? '' : 's'}</span>`);
       }
@@ -160,7 +160,7 @@ for (const f of files) {
 
   // empty state art
   html = html.replace(/<div class="empty-state__emoji">[^<]*<\/div>/,
-    `<img class="empty-state__img" src="${P}img/ui/tablet-buddy.png" alt="" width="216" height="176">`);
+    `<img class="empty-state__img" src="${P}img/school/icons/device.svg" alt="" width="24" height="24">`);
 
   // viewer: title becomes the page h1, plus type · format · size
   if (isView) {

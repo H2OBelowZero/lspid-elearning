@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1398d6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1949a5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c1620" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
   <title>Get the App · Dr Mary Mahlasela Special School</title>
@@ -30,23 +30,18 @@
       </nav>
       <form class="site-search" action="search.html" role="search">
         <input type="search" name="q" placeholder="Search resources..." aria-label="Search resources" autocomplete="off">
-        <button type="submit" class="ico" aria-label="Search"><img src="img/ui/search.png" alt="" width="113" height="103"></button>
+        <button type="submit" class="ico" aria-label="Search"><img src="img/school/icons/search.svg" alt="" width="24" height="24"></button>
       </form>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode"><span class="theme-toggle__sun" aria-hidden="true"><img src="img/ui/sun.png" alt="" width="165" height="144"></span><span class="theme-toggle__moon" aria-hidden="true"></span></button>
-      <button class="site-a11y ico" type="button" data-a11y-open aria-label="Open reading and accessibility tools" aria-expanded="false" aria-controls="a11y-panel"><img src="img/ui/a11y.png" alt="" width="121" height="101"></button>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode"><span class="theme-toggle__sun" aria-hidden="true"><img src="img/school/icons/sun.svg" alt="" width="24" height="24"></span><span class="theme-toggle__moon" aria-hidden="true"></span></button>
+      <button class="site-a11y ico" type="button" data-a11y-open aria-label="Open reading and accessibility tools" aria-expanded="false" aria-controls="a11y-panel"><img src="img/school/icons/settings.svg" alt="" width="24" height="24"></button>
     </div>
   </header>
 
   <main id="main-content" class="ag-format-container">
-    <section class="app-hero" data-fx>
-      <canvas class="hero__particles" aria-hidden="true"></canvas>
-      <div style="position:relative;z-index:1">
+    <section class="app-hero">
+      <div>
         <h1>Get the App</h1>
         <p id="get-app-subtitle">Take the school’s learning library with you on Android.</p>
-      </div>
-      <div class="app-hero__art" aria-hidden="true">
-        <img src="img/ui/cloud.png" alt="" width="127" height="107">
-        <img src="img/ui/down.png" alt="" width="114" height="96">
       </div>
     </section>
 
@@ -54,23 +49,22 @@
 
     <div class="app-cards">
       <article class="app-card">
-        <img src="img/ui/tablet.png" alt="" width="269" height="134">
+        <img src="img/school/icons/device.svg" alt="" width="24" height="24">
         <h2>Android App (Lite)</h2>
         <p>Small download. Loads the live website and needs an internet connection.</p>
-        <a class="btn btn--green btn--down" href="https://github.com/H2OBelowZero/lspid-elearning/releases/download/dr-mary-mahlasela-v1.0/dr-mary-mahlasela-lite.apk">Download Lite</a>
+        <a class="btn btn--down" href="https://github.com/H2OBelowZero/lspid-elearning/releases/download/dr-mary-mahlasela-v1.1/dr-mary-mahlasela-lite.apk">Download Lite</a>
       </article>
       <article class="app-card app-card--full">
-        <img src="img/ui/tablet-buddy.png" alt="" width="216" height="176">
+        <img src="img/school/icons/device.svg" alt="" width="24" height="24">
         <h2>Android App (Full)</h2>
         <p>Includes the full resource library for offline use after installation. Use Wi-Fi for the large download.</p>
-        <a class="btn btn--orange btn--down" href="https://github.com/H2OBelowZero/lspid-elearning/releases/download/dr-mary-mahlasela-v1.0/dr-mary-mahlasela-full.apk">Download Full</a>
+        <a class="btn btn--down" href="https://github.com/H2OBelowZero/lspid-elearning/releases/download/dr-mary-mahlasela-v1.1/dr-mary-mahlasela-full.apk">Download Full</a>
       </article>
     </div>
 
     <div class="app-qr" id="target-desktop" hidden>
       <img id="get-app-qr" alt="QR code linking to this page" width="120" height="120">
       <p>Scan the QR code to get the app<small>Point your Android phone's camera at the code to open this page there.</small></p>
-      <img src="img/ui/tablet-buddy.png" alt="" width="216" height="176">
     </div>
 
     <p class="app-note" id="target-android" hidden>Your phone may warn that this isn't from the Play Store — that's expected for an app shared directly. Tap <strong>Install anyway</strong> / allow installs from this source when asked.</p>
@@ -78,24 +72,24 @@
     <section class="share-row">
       <p>Know someone who'd love this? Share the app with them.</p>
       <div>
-        <a id="share-whatsapp" class="share-btn share-btn--primary" href="#" target="_blank" rel="noopener">💬 Share on WhatsApp</a>
-        <a id="share-native" class="share-btn" href="#" hidden>📤 Share&hellip;</a>
-        <a id="share-copy" class="share-btn" href="#">🔗 Copy link</a>
+        <a id="share-whatsapp" class="share-btn share-btn--primary" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+        <a id="share-native" class="share-btn" href="#" hidden>Share&hellip;</a>
+        <a id="share-copy" class="share-btn" href="#">Copy link</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="site-footer__inner">
-      <p class="site-footer__brand"><strong>Dr Mary Mahlasela Special School</strong><span class="site-footer__sep" aria-hidden="true">|</span>Supporting inclusive education in South Africa<span class="site-footer__flag" role="img" aria-label="South African flag"></span></p>
+      <p class="site-footer__brand"><strong>Dr Mary Mahlasela Special School</strong></p>
       <p class="site-footer__links"><a href="index.html">Home</a><a href="browse.html">Browse</a><a href="about.html">About</a><a class="site-footer__top" href="#top">Back to top</a></p>
     </div>
   </footer>
   <nav class="tabbar" aria-label="Quick navigation">
-    <a href="index.html"><span class="ico"><img src="img/ui/home.png" alt="" width="105" height="106"></span>Home</a>
-    <a href="browse.html"><span class="ico"><img src="img/ui/book.png" alt="" width="120" height="99"></span>Browse</a>
-    <a href="get-app.html" data-get-app><span class="ico"><img src="img/ui/down.png" alt="" width="114" height="96"></span>App</a>
-    <a href="about.html"><span class="ico ico--free"><img src="img/ui/chat.png" alt="" width="81" height="73"></span>More</a>
+    <a href="index.html"><span class="ico"><img src="img/school/icons/home.svg" alt="" width="24" height="24"></span>Home</a>
+    <a href="browse.html"><span class="ico"><img src="img/school/icons/book.svg" alt="" width="24" height="24"></span>Browse</a>
+    <a href="get-app.html" data-get-app><span class="ico"><img src="img/school/icons/down.svg" alt="" width="24" height="24"></span>App</a>
+    <a href="about.html"><span class="ico ico--free"><img src="img/school/icons/chat.svg" alt="" width="24" height="24"></span>More</a>
   </nav>
 
   <script>
@@ -106,7 +100,7 @@
       var target = isAndroid ? 'android' : (isIOS ? 'ios' : 'desktop');
       var pageUrl = /^https?:$/.test(location.protocol) && location.hostname !== 'appassets.androidplatform.net'
         ? location.href : 'https://dr-mary-mahlasela-special-school.netlify.app/get-app.html';
-      var shareText = "Check out Dr Mary Mahlasela Special School 📚 — free lessons, workbooks and activities. Get the app here:";
+      var shareText = "Check out Dr Mary Mahlasela Special School — free lessons, workbooks and activities. Get the app here:";
 
       document.getElementById('target-' + target).hidden = false;
 
@@ -155,8 +149,8 @@
         e.preventDefault();
         if (navigator.clipboard) {
           navigator.clipboard.writeText(pageUrl).then(function () {
-            copyLink.textContent = '✅ Link copied!';
-            setTimeout(function () { copyLink.textContent = '🔗 Copy link'; }, 2000);
+            copyLink.textContent = 'Link copied!';
+            setTimeout(function () { copyLink.textContent = 'Copy link'; }, 2000);
           }, function () {
             prompt('Copy this link:', pageUrl);
           });
